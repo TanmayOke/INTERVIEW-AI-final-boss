@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-md bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-surface-dim">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flight_takeoff</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PrepPilot</span>
+      </a>
+      <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar navigation" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container/70 border border-outline-variant/60 text-on-surface hover:bg-surface-container-high">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Persistent Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:min-h-[1024px] flex-col justify-between bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant/40 p-gutter-lg" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../landing/LandingPage.html" class="hidden lg:inline-flex items-center gap-gutter-sm px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md">
+          <span class="w-9 h-9 rounded-md bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-surface-dim shadow-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PrepPilot</span>
+        </a>
+
+        <nav aria-label="Dashboard navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md bg-surface-container-high border border-outline-variant/50 text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#recent-interviews" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-md">Mock Interviews</span>
+          </a>
+          <a href="#weak-skills" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-md">Question Bank</span>
+          </a>
+          <a href="#score-progress" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-md">Progress &amp; Rubrics</span>
+          </a>
+          <a href="../login/Login.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant/40 flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Alex Rivera</p>
+          <p class="font-label text-label-sm text-outline truncate" data-design-text-token="label-sm">SWE Intern Track</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg md:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-xl">
+      <!-- Top Greeting & Large New Interview CTA -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Good evening, Alex
+            </h1>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Target track: Software Engineer Intern • Behavioral &amp; System Design
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- State Switcher (Populated vs Empty State for New Users) -->
+          <div role="group" aria-label="Dashboard view state" class="inline-flex items-center p-1 rounded-md bg-surface-container border border-outline-variant/50">
+            <button id="btn-state-populated" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+            </button>
+            <button id="btn-state-empty" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">New user</span>
+            </button>
+          </div>
+
+          <!-- Large New Interview Button -->
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">New Interview</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- POPULATED DASHBOARD STATE -->
+      <div id="dashboard-populated" class="flex flex-col gap-gutter-xl">
+        <!-- 3 KPI Metric Cards -->
+        <section aria-label="Interview performance summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Interviews taken</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">forum</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12</span>
+              <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">+3 this week</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average score</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">insights</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">86%</span>
+              <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">+7% vs last month</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Best score</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">94%</span>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">SWE Behavioral</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Row: Score Progress Line Chart + Weak Skills Tags -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Score Progress Line Chart -->
+          <article id="score-progress" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-8 h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Score progress</h2>
+                <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Last 8 mock interview sessions</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label tabular-nums">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">+26 pts overall</span>
+              </span>
+            </header>
+
+            <!-- Inline SVG Line Chart -->
+            <div class="w-full overflow-hidden">
+              <svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Line chart showing interview scores rising from 68% in session 1 to 94% in session 8">
+                <defs>
+                  <linearGradient id="scoreLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#D2BBFF"></stop>
+                    <stop offset="100%" stop-color="#4CD7F6"></stop>
+                  </linearGradient>
+                  <linearGradient id="scoreAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4CD7F6" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+
+                <!-- Horizontal Gridlines & Y Labels -->
+                <g stroke="#334155" stroke-opacity="0.5" stroke-dasharray="4 4">
+                  <line x1="44" y1="24" x2="620" y2="24"></line>
+                  <line x1="44" y1="74" x2="620" y2="74"></line>
+                  <line x1="44" y1="124" x2="620" y2="124"></line>
+                  <line x1="44" y1="174" x2="620" y2="174"></line>
+                </g>
+
+                <g fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">
+                  <text x="8" y="28">100%</text>
+                  <text x="14" y="78">85%</text>
+                  <text x="14" y="128">70%</text>
+                  <text x="14" y="178">55%</text>
+                </g>
+
+                <!-- Area fill -->
+                <path d="M 60 131 L 138 111 L 216 94 L 294 101 L 372 77 L 450 64 L 528 54 L 606 44 L 606 174 L 60 174 Z" fill="url(#scoreAreaGrad)"></path>
+
+                <!-- Line path -->
+                <path d="M 60 131 L 138 111 L 216 94 L 294 101 L 372 77 L 450 64 L 528 54 L 606 44" fill="none" stroke="url(#scoreLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <!-- Data Points -->
+                <g fill="#0B1020" stroke="#4CD7F6" stroke-width="2.5">
+                  <circle cx="60" cy="131" r="4.5"></circle>
+                  <circle cx="138" cy="111" r="4.5"></circle>
+                  <circle cx="216" cy="94" r="4.5"></circle>
+                  <circle cx="294" cy="101" r="4.5"></circle>
+                  <circle cx="372" cy="77" r="4.5"></circle>
+                  <circle cx="450" cy="64" r="4.5"></circle>
+                  <circle cx="528" cy="54" r="4.5"></circle>
+                  <circle cx="606" cy="44" r="5.5" fill="#4CD7F6"></circle>
+                </g>
+
+                <!-- X Axis Session Labels -->
+                <g fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+                  <text x="60" y="198">S1</text>
+                  <text x="138" y="198">S2</text>
+                  <text x="216" y="198">S3</text>
+                  <text x="294" y="198">S4</text>
+                  <text x="372" y="198">S5</text>
+                  <text x="450" y="198">S6</text>
+                  <text x="528" y="198">S7</text>
+                  <text x="606" y="198">S8</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Weak Skills Tags -->
+          <article id="weak-skills" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Weak skills to drill</h2>
+                <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Flagged from your last 4 sessions</p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-warning/15 border border-warning/40 text-warning font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">System Design Trade-offs</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-warning/15 border border-warning/40 text-warning font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Quantifying Impact</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">SQL Window Functions</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Concise Pacing</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-surface-dim/70 border border-outline-variant/40 flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Drilling <strong class="text-on-surface font-semibold">Quantifying Impact</strong> next can lift your behavioral score by ~6%.
+              </p>
+              <button type="button" class="self-start font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                Start 10-min skill drill →
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Interviews List -->
+        <section id="recent-interviews" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Recent interviews</h2>
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Showing 4 of 12</span>
+          </div>
+
+          <div class="rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 divide-y divide-outline-variant/40 overflow-hidden">
+            <!-- Row 1 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-surface-container-high/50 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Software Engineer • Behavioral</p>
+                <p class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">Dec 24 • 28 min • 5 follow-ups</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label tabular-nums">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">94% Score</span>
+                </span>
+                <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Review</button>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-surface-container-high/50 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Backend Intern • System Design</p>
+                <p class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">Dec 21 • 35 min • 4 follow-ups</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-secondary/15 border border-secondary/40 text-secondary font-label tabular-nums">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">88% Score</span>
+                </span>
+                <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Review</button>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-surface-container-high/50 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Full-Stack • Coding &amp; Trade-offs</p>
+                <p class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">Dec 18 • 32 min • 6 follow-ups</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-secondary/15 border border-secondary/40 text-secondary font-label tabular-nums">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">84% Score</span>
+                </span>
+                <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Review</button>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-surface-container-high/50 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Product Sense • New Grad</p>
+                <p class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">Dec 14 • 25 min • 4 follow-ups</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-warning/15 border border-warning/40 text-warning font-label tabular-nums">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">79% Score</span>
+                </span>
+                <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Review</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- NEW USER EMPTY STATE -->
+      <div id="dashboard-empty" hidden class="flex flex-col gap-gutter-xl">
+        <!-- Zeroed KPI Cards -->
+        <section aria-label="New user summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/40 border border-outline-variant/40">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Interviews taken</span>
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-outline tabular-nums" data-design-text-token="headline-lg">0</span>
+          </article>
+          <article class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/40 border border-outline-variant/40">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average score</span>
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-outline tabular-nums" data-design-text-token="headline-lg">—</span>
+          </article>
+          <article class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container/40 border border-outline-variant/40">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Best score</span>
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-outline tabular-nums" data-design-text-token="headline-lg">—</span>
+          </article>
+        </section>
+
+        <!-- Welcoming Empty State Card -->
+        <section class="p-gutter-xl md:p-12 rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 text-center flex flex-col items-center gap-gutter-lg">
+          <div class="w-14 h-14 rounded-lg bg-primary-container/25 border border-primary/40 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">rocket_launch</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Your interview workspace is ready
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Complete your first 15-minute diagnostic mock interview to unlock your score trend, weak-skill tags, and personalized rubric.
+            </p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Start your first interview</span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btnPopulated = document.getElementById('btn-state-populated');
+      const btnEmpty = document.getElementById('btn-state-empty');
+      const viewPopulated = document.getElementById('dashboard-populated');
+      const viewEmpty = document.getElementById('dashboard-empty');
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+
+      function setState(mode) {
+        const isEmpty = mode === 'empty';
+        if (isEmpty) {
+          viewPopulated.setAttribute('hidden', '');
+          viewEmpty.removeAttribute('hidden');
+          btnEmpty.setAttribute('aria-pressed', 'true');
+          btnPopulated.setAttribute('aria-pressed', 'false');
+          btnEmpty.classList.add('bg-surface-container-high', 'text-on-surface');
+          btnEmpty.classList.remove('text-on-surface-variant');
+          btnPopulated.classList.remove('bg-surface-container-high', 'text-on-surface');
+          btnPopulated.classList.add('text-on-surface-variant');
+        } else {
+          viewEmpty.setAttribute('hidden', '');
+          viewPopulated.removeAttribute('hidden');
+          btnPopulated.setAttribute('aria-pressed', 'true');
+          btnEmpty.setAttribute('aria-pressed', 'false');
+          btnPopulated.classList.add('bg-surface-container-high', 'text-on-surface');
+          btnPopulated.classList.remove('text-on-surface-variant');
+          btnEmpty.classList.remove('bg-surface-container-high', 'text-on-surface');
+          btnEmpty.classList.add('text-on-surface-variant');
+        }
+      }
+
+      if (btnPopulated && btnEmpty) {
+        btnPopulated.addEventListener('click', function () { setState('populated'); });
+        btnEmpty.addEventListener('click', function () { setState('empty'); });
+      }
+
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+            sidebarToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Setup — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Focused Task Flow Header (Back button + Brand, no root tabs) -->
+    <header class="sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40">
+      <div class="max-w-4xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md px-2 py-1">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to dashboard</span>
+        </a>
+
+        <div class="inline-flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded-sm bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-surface-dim">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PrepPilot</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl mx-auto w-full px-page-margin py-gutter-xl md:py-section-sm flex flex-col gap-gutter-xl">
+      <!-- Page Title & 3-Step Indicator -->
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Set up your mock interview
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tailor the AI interviewer to your target role and test your microphone before you start.
+          </p>
+        </div>
+
+        <!-- Stepper -->
+        <nav aria-label="Setup steps" class="grid grid-cols-3 gap-gutter-sm">
+          <button id="stepper-1" type="button" aria-current="step" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high border border-secondary/60 text-left transition-colors duration-state-change">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary text-surface-dim font-label tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">1</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Context</span>
+          </button>
+
+          <button id="stepper-2" type="button" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container/50 border border-outline-variant/50 text-left hover:bg-surface-container transition-colors duration-state-change">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant font-label tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface-variant truncate" data-design-text-token="label-md">Format</span>
+          </button>
+
+          <button id="stepper-3" type="button" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container/50 border border-outline-variant/50 text-left hover:bg-surface-container transition-colors duration-state-change">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant font-label tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface-variant truncate" data-design-text-token="label-md">Audio &amp; Start</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- STEP 1: Upload Resume or Paste Job Description -->
+      <section id="step-1" class="flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-2xl">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">1. Add your resume or job description</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            PrepPilot uses your background and the role’s requirements to craft realistic follow-up questions.
+          </p>
+        </header>
+
+        <!-- Drag & Drop Resume Zone -->
+        <div id="drop-zone" class="p-gutter-xl rounded-lg border-2 border-dashed border-outline-variant/70 bg-surface-dim/60 hover:border-secondary/60 transition-colors duration-state-change text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-lg bg-primary-container/25 border border-primary/40 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">upload_file</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drag and drop your resume (PDF or DOCX)</p>
+            <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Max 5 MB • Your file stays private to your practice session</p>
+          </div>
+          <label class="cursor-pointer inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-surface-container-high border border-outline-variant/60 text-on-surface font-label text-label-md hover:border-secondary/60 transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Browse files</span>
+            <input id="resume-input" type="file" accept=".pdf,.doc,.docx" class="sr-only">
+          </label>
+          <p id="resume-status" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">
+            Attached: Alex_Rivera_Resume.pdf (240 KB)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-outline-variant/40"></div>
+          <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">AND / OR PASTE JOB DESCRIPTION</span>
+          <div class="h-px flex-1 bg-outline-variant/40"></div>
+        </div>
+
+        <!-- Job Description Textarea -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="jd-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            Target job description
+          </label>
+          <textarea id="jd-input" rows="4" placeholder="Paste the job title, responsibilities, or required skills here..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface placeholder:text-outline font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">Software Engineer Intern — Build scalable backend APIs in Python/Go, collaborate on distributed caching, and participate in code reviews.</textarea>
+        </div>
+
+        <div class="flex items-center justify-end pt-gutter-sm border-t border-outline-variant/40">
+          <button id="to-step-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Continue to format</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Choose Type, Difficulty, and Number of Questions -->
+      <section id="step-2" hidden class="flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-2xl">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">2. Configure your interview</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Choose the interview style, difficulty calibration, and session length.
+          </p>
+        </header>
+
+        <!-- Interview Type: HR, Technical, Mixed -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Interview type</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="radiogroup" aria-label="Interview type">
+            <button type="button" data-type-option="HR / Behavioral" aria-checked="false" class="type-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left flex flex-col gap-gutter-xs hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HR</span>
+              <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Behavioral &amp; STAR stories</span>
+            </button>
+
+            <button type="button" data-type-option="Technical" aria-checked="false" class="type-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left flex flex-col gap-gutter-xs hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Technical</span>
+              <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Architecture &amp; trade-offs</span>
+            </button>
+
+            <button type="button" data-type-option="Mixed" aria-checked="true" class="type-btn p-gutter-md rounded-lg bg-surface-container-high border border-secondary text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mixed</span>
+              <span class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Balanced full loop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Difficulty level</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="radiogroup" aria-label="Difficulty level">
+            <button type="button" data-diff-option="Entry / Intern" aria-checked="true" class="diff-btn p-gutter-md rounded-lg bg-surface-container-high border border-secondary text-left transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Entry / Intern</span>
+            </button>
+            <button type="button" data-diff-option="Mid-Level" aria-checked="false" class="diff-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mid-Level</span>
+            </button>
+            <button type="button" data-diff-option="Senior" aria-checked="false" class="diff-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Senior</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Number of Questions -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Number of questions</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="radiogroup" aria-label="Number of questions">
+            <button type="button" data-count-option="3 questions (~12 min)" aria-checked="false" class="count-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">3 questions</span>
+              <span class="block font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">~12 min quick drill</span>
+            </button>
+            <button type="button" data-count-option="5 questions (~20 min)" aria-checked="true" class="count-btn p-gutter-md rounded-lg bg-surface-container-high border border-secondary text-left transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">5 questions</span>
+              <span class="block font-body text-body-sm text-secondary tabular-nums" data-design-text-token="body-sm">~20 min standard</span>
+            </button>
+            <button type="button" data-count-option="8 questions (~32 min)" aria-checked="false" class="count-btn p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/60 text-left hover:border-secondary/60 transition-colors duration-state-change">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">8 questions</span>
+              <span class="block font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">~32 min full loop</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant/40">
+          <button id="back-to-1" type="button" class="px-gutter-lg py-3 rounded-md bg-surface-container/70 border border-outline-variant/60 text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Back</span>
+          </button>
+          <button id="to-step-3" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Continue to audio check</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Microphone Test & Summary -->
+      <section id="step-3" hidden class="flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-2xl">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">3. Microphone test &amp; summary</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Confirm your audio input is clear, review your setup, and begin your session.
+          </p>
+        </header>
+
+        <!-- Microphone Test Card -->
+        <div class="p-gutter-lg rounded-lg bg-surface-dim/70 border border-outline-variant/50 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">mic</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Microphone check</span>
+            </div>
+            <span id="mic-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Mic ready</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <select aria-label="Select microphone" class="flex-1 px-3.5 py-2.5 rounded-md bg-surface-container border border-outline-variant/70 text-on-surface font-body text-body-sm focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary">
+              <option>Default — Built-in Studio Microphone</option>
+              <option>External USB Condenser Mic</option>
+            </select>
+            <button id="test-mic-btn" type="button" class="px-gutter-lg py-2.5 rounded-md bg-surface-container-high border border-outline-variant/60 text-on-surface font-label text-label-md hover:border-secondary/60 transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md">Test Microphone</span>
+            </button>
+          </div>
+
+          <!-- Input Level Meter -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-outline shrink-0" data-design-text-token="label-sm">Input level</span>
+            <div class="flex-1 grid grid-cols-12 gap-1.5 h-2.5" aria-hidden="true">
+              <span class="rounded-full bg-success"></span>
+              <span class="rounded-full bg-success"></span>
+              <span class="rounded-full bg-success"></span>
+              <span class="rounded-full bg-success"></span>
+              <span class="rounded-full bg-secondary"></span>
+              <span class="rounded-full bg-secondary"></span>
+              <span class="rounded-full bg-secondary"></span>
+              <span class="rounded-full bg-surface-container-highest"></span>
+              <span class="rounded-full bg-surface-container-highest"></span>
+              <span class="rounded-full bg-surface-container-highest"></span>
+              <span class="rounded-full bg-surface-container-highest"></span>
+              <span class="rounded-full bg-surface-container-highest"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Summary -->
+        <div class="p-gutter-lg rounded-lg bg-surface-container/50 border border-outline-variant/50 flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Session summary</h3>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Context</dt>
+              <dd id="summary-context" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Resume + Job description</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Interview type</dt>
+              <dd id="summary-type" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mixed</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Difficulty</dt>
+              <dd id="summary-diff" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Entry / Intern</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Length</dt>
+              <dd id="summary-count" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">5 questions (~20 min)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant/40">
+          <button id="back-to-2" type="button" class="px-gutter-lg py-3 rounded-md bg-surface-container/70 border border-outline-variant/60 text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Back</span>
+          </button>
+
+          <!-- Begin Interview Button -->
+          <!-- COMPONENT: button-with-icon -->
+          <button id="begin-interview-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Begin Interview</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const steps = [
+        document.getElementById('step-1'),
+        document.getElementById('step-2'),
+        document.getElementById('step-3')
+      ];
+      const steppers = [
+        document.getElementById('stepper-1'),
+        document.getElementById('stepper-2'),
+        document.getElementById('stepper-3')
+      ];
+
+      function goToStep(index) {
+        steps.forEach(function (el, i) {
+          if (i === index) {
+            el.removeAttribute('hidden');
+          } else {
+            el.setAttribute('hidden', '');
+          }
+        });
+        steppers.forEach(function (btn, i) {
+          const numBadge = btn.querySelector('[data-component-id="badge-numeric"]');
+          if (i === index) {
+            btn.setAttribute('aria-current', 'step');
+            btn.classList.add('bg-surface-container-high', 'border-secondary');
+            btn.classList.remove('bg-surface-container/50', 'border-outline-variant/50');
+            if (numBadge) {
+              numBadge.classList.add('bg-gradient-to-br', 'from-primary', 'to-secondary', 'text-surface-dim');
+              numBadge.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+            }
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.classList.remove('bg-surface-container-high', 'border-secondary');
+            btn.classList.add('bg-surface-container/50', 'border-outline-variant/50');
+            if (numBadge) {
+              numBadge.classList.remove('bg-gradient-to-br', 'from-primary', 'to-secondary', 'text-surface-dim');
+              numBadge.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+            }
+          }
+        });
+      }
+
+      steppers.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { goToStep(i); });
+      });
+      document.getElementById('to-step-2').addEventListener('click', function () { goToStep(1); });
+      document.getElementById('back-to-1').addEventListener('click', function () { goToStep(0); });
+      document.getElementById('to-step-3').addEventListener('click', function () { goToStep(2); });
+      document.getElementById('back-to-2').addEventListener('click', function () { goToStep(1); });
+
+      function bindOptionGroup(selector, summaryId, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.setAttribute('aria-checked', 'false');
+              b.classList.remove('bg-surface-container-high', 'border-secondary');
+              b.classList.add('bg-surface-dim/70', 'border-outline-variant/60');
+            });
+            btn.setAttribute('aria-checked', 'true');
+            btn.classList.add('bg-surface-container-high', 'border-secondary');
+            btn.classList.remove('bg-surface-dim/70', 'border-outline-variant/60');
+            const target = document.getElementById(summaryId);
+            if (target) target.textContent = btn.getAttribute(attr);
+          });
+        });
+      }
+
+      bindOptionGroup('.type-btn', 'summary-type', 'data-type-option');
+      bindOptionGroup('.diff-btn', 'summary-diff', 'data-diff-option');
+      bindOptionGroup('.count-btn', 'summary-count', 'data-count-option');
+
+      const resumeInput = document.getElementById('resume-input');
+      const resumeStatus = document.getElementById('resume-status');
+      if (resumeInput && resumeStatus) {
+        resumeInput.addEventListener('change', function () {
+          if (resumeInput.files && resumeInput.files[0]) {
+            resumeStatus.textContent = 'Attached: ' + resumeInput.files[0].name;
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

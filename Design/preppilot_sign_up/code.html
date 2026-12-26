@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Motivational Panel -->
+    <section class="relative flex flex-col justify-between gap-gutter-xl p-gutter-lg md:p-gutter-xl lg:p-12 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant/40 overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gradient-to-tl from-cyan-accent/20 via-violet-accent/15 to-transparent blur-3xl"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md">
+          <span class="w-9 h-9 rounded-md bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-surface-dim shadow-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PrepPilot</span>
+        </a>
+        <a href="../landing/LandingPage.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">← Back to home</a>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-gutter-lg my-auto py-gutter-lg max-w-lg">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container/80 border border-outline-variant/60 text-secondary font-label">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Free starter mock included</span>
+        </span>
+
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Turn interview nerves into offers.
+        </h1>
+
+        <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Build calm, structured answers before interview day. Practice with role-specific prompts and get actionable feedback after every round.
+        </p>
+
+        <!-- Motivational Progress Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-xl">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Average 4-Session Improvement</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">+24% Clarity</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-surface-dim/70 border border-outline-variant/40 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Session 1</span>
+              <span class="font-headline text-headline-md text-on-surface-variant tabular-nums" data-design-text-token="headline-md">68%</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-dim/70 border border-secondary/40 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Session 4</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">92%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="relative z-10 flex flex-wrap items-center gap-gutter-lg text-outline">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">No credit card needed</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Voice or text mode</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Private practice history</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Form Panel -->
+    <section class="flex items-center justify-center p-gutter-lg md:p-gutter-xl lg:p-12">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-2xl">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create your account</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Start your first free mock interview in under a minute.
+          </p>
+        </header>
+
+        <!-- Inline Form Error Banner -->
+        <div id="signup-form-error" hidden role="alert" class="p-gutter-md rounded-md bg-error/10 border border-error/40 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+            Please fix the highlighted fields before creating your account.
+          </p>
+        </div>
+
+        <form id="signup-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- Full Name -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Full name
+            </label>
+            <input id="signup-name" name="name" type="text" autocomplete="name" value="Jordan Patel" placeholder="Jordan Patel" aria-describedby="signup-name-error" class="w-full px-3.5 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface placeholder:text-outline font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <p id="signup-name-error" hidden class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error_outline</span>
+              <span>Please enter your name.</span>
+            </p>
+          </div>
+
+          <!-- Email Field with inline error example -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Email address
+            </label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" value="jordan.patel@" placeholder="you@university.edu" aria-invalid="true" aria-describedby="signup-email-error" class="w-full px-3.5 py-2.5 rounded-md bg-surface-dim/90 border border-error/70 text-on-surface placeholder:text-outline font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <p id="signup-email-error" class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error_outline</span>
+              <span>Enter a complete email address (e.g., name@domain.com).</span>
+            </p>
+          </div>
+
+          <!-- Password Field with Show/Hide -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="signup-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                Password
+              </label>
+              <a href="../login/Login.html" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+
+            <div class="relative">
+              <input id="signup-password" name="password" type="password" autocomplete="new-password" value="PrepPilot2026!" placeholder="At least 8 characters" aria-describedby="signup-password-hint signup-password-error" class="w-full pl-3.5 pr-11 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface placeholder:text-outline font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+              <button id="toggle-signup-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 px-3 flex items-center justify-center text-outline hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-r-md">
+                <span id="toggle-signup-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+
+            <p id="signup-password-hint" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
+              Use 8 or more characters with a mix of letters and numbers.
+            </p>
+            <p id="signup-password-error" hidden class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error_outline</span>
+              <span>Password must be at least 8 characters.</span>
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Start free interview</span>
+          </button>
+        </form>
+
+        <footer class="pt-gutter-md border-t border-outline-variant/40 flex flex-col gap-gutter-sm text-center">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Already have an account?
+            <a href="../login/Login.html" class="font-label text-label-md text-secondary hover:underline ml-1" data-design-text-token="label-md">Log in</a>
+          </p>
+          <p class="font-label text-label-sm text-outline text-balance" data-design-text-token="label-sm">
+            By signing up, you agree to PrepPilot’s Terms and Privacy Policy.
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('signup-name');
+      const nameError = document.getElementById('signup-name-error');
+      const emailInput = document.getElementById('signup-email');
+      const emailError = document.getElementById('signup-email-error');
+      const passwordInput = document.getElementById('signup-password');
+      const passwordError = document.getElementById('signup-password-error');
+      const formError = document.getElementById('signup-form-error');
+      const toggleBtn = document.getElementById('toggle-signup-password');
+      const toggleIcon = document.getElementById('toggle-signup-icon');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          toggleBtn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      function validateName() {
+        const valid = nameInput.value.trim().length > 0;
+        if (!valid) {
+          nameError.removeAttribute('hidden');
+          nameInput.setAttribute('aria-invalid', 'true');
+        } else {
+          nameError.setAttribute('hidden', '');
+          nameInput.removeAttribute('aria-invalid');
+        }
+        return valid;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!valid) {
+          emailError.removeAttribute('hidden');
+          emailInput.setAttribute('aria-invalid', 'true');
+        } else {
+          emailError.setAttribute('hidden', '');
+          emailInput.removeAttribute('aria-invalid');
+        }
+        return valid;
+      }
+
+      function validatePassword() {
+        const valid = passwordInput.value.length >= 8;
+        if (!valid) {
+          passwordError.removeAttribute('hidden');
+          passwordInput.setAttribute('aria-invalid', 'true');
+        } else {
+          passwordError.setAttribute('hidden', '');
+          passwordInput.removeAttribute('aria-invalid');
+        }
+        return valid;
+      }
+
+      nameInput.addEventListener('input', validateName);
+      emailInput.addEventListener('input', validateEmail);
+      passwordInput.addEventListener('input', validatePassword);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const okName = validateName();
+        const okEmail = validateEmail();
+        const okPass = validatePassword();
+        if (!okName || !okEmail || !okPass) {
+          formError.removeAttribute('hidden');
+        } else {
+          formError.setAttribute('hidden', '');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

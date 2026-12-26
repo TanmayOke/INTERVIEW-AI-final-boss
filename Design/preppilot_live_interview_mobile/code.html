@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Interview (Mobile) — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes orb-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .orb-animate { animation: orb-breathe 3.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .orb-animate { animation: none; } }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Top Bar -->
+    <header class="sticky top-0 z-40 bg-navy-ground/90 backdrop-blur-md border-b border-outline-variant/40 px-gutter-md py-3 flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Question 3 of 8</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">02:14</span>
+          <a href="../dashboard-mobile/DashboardMobile.html" class="px-2.5 py-1 rounded-md border border-error/50 text-error font-label text-label-sm">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">End</span>
+          </a>
+        </div>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="8" aria-label="Interview progress">
+        <div class="h-full w-4/12 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Stage -->
+    <main class="flex-1 px-gutter-md pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- State Switcher (Idle / Listening / Evaluating) -->
+      <div role="group" aria-label="Session state" class="grid grid-cols-3 gap-1 p-1 rounded-md bg-surface-container border border-outline-variant/50">
+        <button id="m-state-idle" type="button" aria-pressed="false" class="min-h-[40px] rounded-sm text-on-surface-variant font-label text-label-sm">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Idle</span>
+        </button>
+        <button id="m-state-listening" type="button" aria-pressed="true" class="min-h-[40px] rounded-sm bg-surface-container-high text-on-surface font-label text-label-sm">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Listening</span>
+        </button>
+        <button id="m-state-evaluating" type="button" aria-pressed="false" class="min-h-[40px] rounded-sm text-on-surface-variant font-label text-label-sm">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Evaluating</span>
+        </button>
+      </div>
+
+      <!-- AI Orb & Question -->
+      <section class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="relative flex items-center justify-center w-24 h-24">
+          <div aria-hidden="true" class="absolute inset-0 rounded-full bg-gradient-to-tr from-violet-accent/40 to-cyan-accent/40 blur-xl orb-animate"></div>
+          <div class="relative w-16 h-16 rounded-full bg-gradient-to-tr from-violet-accent via-primary to-cyan-accent border border-primary/40 orb-animate"></div>
+        </div>
+
+        <span id="m-ai-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/60 text-secondary font-label">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span id="m-ai-state-text" class="font-label text-label-sm" data-design-text-token="label-sm">Listening — Recording</span>
+        </span>
+
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Tell me about a time you fixed a slow query under a tight deadline.
+        </h1>
+
+        <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container/70 border border-outline-variant/60 text-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">volume_up</span>
+          <span data-design-text-token="label-md">Replay audio</span>
+        </button>
+      </section>
+
+      <!-- Evaluating Panel -->
+      <section id="m-evaluating-panel" hidden role="status" class="p-gutter-md rounded-lg bg-surface-container/70 border border-secondary/50 flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[22px] text-secondary shrink-0" aria-hidden="true">psychology</span>
+        <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+          Evaluating your STAR structure and technical depth...
+        </p>
+      </section>
+
+      <!-- Voice / Type Mode Card -->
+      <section class="p-gutter-md rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 flex flex-col gap-gutter-md">
+        <!-- Toggle -->
+        <div role="tablist" aria-label="Response mode" class="grid grid-cols-2 gap-1 p-1 rounded-md bg-surface-dim border border-outline-variant/60">
+          <button id="m-mode-voice" role="tab" aria-selected="true" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-surface-container-high text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-md">Voice</span>
+          </button>
+          <button id="m-mode-type" role="tab" aria-selected="false" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+            <span data-design-text-token="label-md">Type</span>
+          </button>
+        </div>
+
+        <!-- Voice Mode -->
+        <div id="m-voice-panel" class="flex flex-col items-center gap-gutter-md">
+          <button id="m-big-mic" type="button" aria-label="Toggle microphone" class="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary text-surface-dim flex items-center justify-center shadow-lg shadow-violet-accent/25">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">mic</span>
+          </button>
+
+          <div class="w-full h-8 flex items-center justify-center gap-1.5" aria-hidden="true">
+            <span class="w-1.5 h-3 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-6 rounded-full bg-secondary"></span>
+            <span class="w-1.5 h-8 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+            <span class="w-1.5 h-7 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-5 rounded-full bg-secondary"></span>
+            <span class="w-1.5 h-8 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+          </div>
+
+          <textarea aria-label="Editable transcript" rows="3" class="w-full px-3 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-secondary">I profiled our checkout ORM queries, found an N+1 permission lookup, and added a batched Redis cache that cut p95 latency from 1.8s to 210ms.</textarea>
+        </div>
+
+        <!-- Type Mode -->
+        <div id="m-type-panel" hidden>
+          <textarea aria-label="Type your response" rows="5" placeholder="Structure your answer using STAR..." class="w-full px-3 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface placeholder:text-outline font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-secondary"></textarea>
+        </div>
+
+        <!-- Thumb-Friendly Action Buttons -->
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" class="min-h-[48px] rounded-lg bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Skip</span>
+          </button>
+          <button id="m-submit-btn" type="button" class="min-h-[48px] rounded-lg bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20">
+            <span data-design-text-token="label-lg">Submit</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-50 bg-navy-ground/95 backdrop-blur-xl border-t border-outline-variant/50 px-2 py-1.5">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../dashboard-mobile/DashboardMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Interview</span>
+        </a>
+        <a href="../results-report-mobile/ResultsReportMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Results</span>
+        </a>
+        <a href="../login/Login.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const mVoice = document.getElementById('m-mode-voice');
+      const mType = document.getElementById('m-mode-type');
+      const vPanel = document.getElementById('m-voice-panel');
+      const tPanel = document.getElementById('m-type-panel');
+
+      mVoice.addEventListener('click', function () {
+        vPanel.removeAttribute('hidden');
+        tPanel.setAttribute('hidden', '');
+        mVoice.classList.add('bg-surface-container-high', 'text-on-surface');
+        mType.classList.remove('bg-surface-container-high', 'text-on-surface');
+      });
+      mType.addEventListener('click', function () {
+        tPanel.removeAttribute('hidden');
+        vPanel.setAttribute('hidden', '');
+        mType.classList.add('bg-surface-container-high', 'text-on-surface');
+        mVoice.classList.remove('bg-surface-container-high', 'text-on-surface');
+      });
+
+      const sIdle = document.getElementById('m-state-idle');
+      const sListen = document.getElementById('m-state-listening');
+      const sEval = document.getElementById('m-state-evaluating');
+      const sText = document.getElementById('m-ai-state-text');
+      const evalPanel = document.getElementById('m-evaluating-panel');
+
+      function setState(st) {
+        [sIdle, sListen, sEval].forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-surface-container-high', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+        });
+        if (st === 'idle') {
+          sIdle.setAttribute('aria-pressed', 'true');
+          sIdle.classList.add('bg-surface-container-high', 'text-on-surface');
+          sText.textContent = 'Idle — Ready';
+          evalPanel.setAttribute('hidden', '');
+        } else if (st === 'listening') {
+          sListen.setAttribute('aria-pressed', 'true');
+          sListen.classList.add('bg-surface-container-high', 'text-on-surface');
+          sText.textContent = 'Listening — Recording';
+          evalPanel.setAttribute('hidden', '');
+        } else {
+          sEval.setAttribute('aria-pressed', 'true');
+          sEval.classList.add('bg-surface-container-high', 'text-on-surface');
+          sText.textContent = 'Evaluating — Scoring';
+          evalPanel.removeAttribute('hidden');
+        }
+      }
+      sIdle.addEventListener('click', function () { setState('idle'); });
+      sListen.addEventListener('click', function () { setState('listening'); });
+      sEval.addEventListener('click', function () { setState('evaluating'); });
+      document.getElementById('m-submit-btn').addEventListener('click', function () { setState('evaluating'); });
+    })();
+  </script>
+
+
+</body></html>

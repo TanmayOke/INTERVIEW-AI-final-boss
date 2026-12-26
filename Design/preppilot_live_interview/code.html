@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Interview — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes orb-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes wave-bar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .orb-animate {
+      animation: orb-breathe 3.6s ease-in-out infinite;
+    }
+    .wave-bar-active {
+      animation: wave-bar 0.9s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-animate, .wave-bar-active { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Distraction-Free Top Bar: Progress, Timer, State Switcher, End Interview -->
+    <header class="sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Progress Bar + Label -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">
+            Question 3 of 8
+          </span>
+          <div class="w-28 sm:w-44 h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="8" aria-label="Interview progress">
+            <div class="h-full w-4/12 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+          </div>
+        </div>
+
+        <!-- Timer + State Switcher + End Interview -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-md bg-surface-container border border-outline-variant/50">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">timer</span>
+            <span id="session-timer" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">02:14</span>
+          </div>
+
+          <!-- Interactive State Switcher (Idle / Listening / Evaluating) -->
+          <div role="group" aria-label="Session state" class="inline-flex items-center p-1 rounded-md bg-surface-container border border-outline-variant/50">
+            <button id="state-idle-btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Idle</span>
+            </button>
+            <button id="state-listening-btn" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Listening</span>
+            </button>
+            <button id="state-evaluating-btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Evaluating</span>
+            </button>
+          </div>
+
+          <a href="../dashboard/Dashboard.html" class="px-3.5 py-1.5 rounded-md bg-surface-container/70 border border-error/50 text-error font-label text-label-md hover:bg-error/10 transition-colors duration-state-change shrink-0" data-design-text-token="label-md">End Interview</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Focused Interview Stage -->
+    <main class="flex-1 max-w-4xl mx-auto w-full px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <!-- AI Interviewer Orb + Question -->
+      <section class="flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Animated Gradient Orb -->
+        <div class="flex flex-col items-center gap-gutter-md">
+          <div class="relative flex items-center justify-center w-28 h-28">
+            <div aria-hidden="true" class="absolute inset-0 rounded-full bg-gradient-to-tr from-violet-accent/40 to-cyan-accent/40 blur-xl orb-animate"></div>
+            <div class="relative w-20 h-20 rounded-full bg-gradient-to-tr from-violet-accent via-primary to-cyan-accent shadow-2xl border border-primary/40 orb-animate"></div>
+          </div>
+
+          <!-- Current AI State Pill -->
+          <span id="ai-state-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-3.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/60 text-secondary font-label">
+            <span id="ai-state-dot" class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span id="ai-state-text" class="font-label text-label-sm" data-design-text-token="label-sm">Listening — Recording your answer</span>
+          </span>
+        </div>
+
+        <!-- Question in Large Text + Replay Audio Button -->
+        <div class="flex flex-col items-center gap-gutter-md max-w-2xl">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Tell me about a time you diagnosed a slow query or bottleneck under a tight release deadline.
+          </h1>
+
+          <button id="replay-audio-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-secondary/60 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-md">Replay audio</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Evaluating State Banner (shown when state === 'evaluating') -->
+      <section id="evaluating-panel" hidden role="status" class="p-gutter-lg rounded-xl bg-surface-container/70 backdrop-blur-xl border border-secondary/50 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-primary-container/25 border border-primary/40 flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Evaluating your response...</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Scoring STAR structure, technical depth, and preparing your next follow-up.
+            </p>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">Analyzing</span>
+      </section>
+
+      <!-- Response Area: Voice / Type Toggle + Panels + Action Buttons -->
+      <section class="p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 shadow-2xl flex flex-col gap-gutter-lg">
+        <!-- Voice / Type Mode Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Your answer</span>
+          <div role="tablist" aria-label="Response input mode" class="inline-flex items-center p-1 rounded-md bg-surface-dim border border-outline-variant/60">
+            <button id="mode-voice-btn" role="tab" aria-selected="true" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-md">Voice</span>
+            </button>
+            <button id="mode-type-btn" role="tab" aria-selected="false" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard</span>
+              <span data-design-text-token="label-md">Type</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VOICE MODE PANEL -->
+        <div id="voice-panel" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-lg p-gutter-md rounded-lg bg-surface-dim/70 border border-outline-variant/40">
+            <!-- Big Mic Button -->
+            <button id="big-mic-btn" type="button" aria-label="Pause microphone recording" aria-pressed="true" class="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary text-surface-dim flex items-center justify-center shadow-lg shadow-violet-accent/25 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0 transition-opacity duration-state-change">
+              <span id="big-mic-icon" class="material-symbols-outlined text-[28px]" aria-hidden="true">mic</span>
+            </button>
+
+            <!-- Live Waveform -->
+            <div class="flex-1 w-full flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span id="mic-caption" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Live audio input • Tap mic to pause</span>
+                <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">138 wpm</span>
+              </div>
+              <div id="waveform-bars" class="h-10 flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-1.5 h-4 rounded-full bg-primary wave-bar-active"></span>
+                <span class="w-1.5 h-7 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.1s"></span>
+                <span class="w-1.5 h-9 rounded-full bg-primary wave-bar-active" style="animation-delay: 0.2s"></span>
+                <span class="w-1.5 h-5 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.3s"></span>
+                <span class="w-1.5 h-8 rounded-full bg-primary wave-bar-active" style="animation-delay: 0.15s"></span>
+                <span class="w-1.5 h-10 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.25s"></span>
+                <span class="w-1.5 h-6 rounded-full bg-primary wave-bar-active" style="animation-delay: 0.05s"></span>
+                <span class="w-1.5 h-8 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.35s"></span>
+                <span class="w-1.5 h-5 rounded-full bg-primary wave-bar-active" style="animation-delay: 0.2s"></span>
+                <span class="w-1.5 h-9 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.1s"></span>
+                <span class="w-1.5 h-6 rounded-full bg-primary wave-bar-active" style="animation-delay: 0.3s"></span>
+                <span class="w-1.5 h-4 rounded-full bg-secondary wave-bar-active" style="animation-delay: 0.15s"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Transcript -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="voice-transcript" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
+              Editable live transcript
+            </label>
+            <textarea id="voice-transcript" rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface font-body text-body-md focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary">During my summer internship, our checkout endpoint spiked to 1.8s p95 latency two days before launch. I profiled the ORM queries, found an N+1 lookup on user permissions, and added a batched Redis cache that brought p95 down to 210ms.</textarea>
+          </div>
+        </div>
+
+        <!-- TYPE MODE PANEL -->
+        <div id="type-panel" hidden class="flex flex-col gap-gutter-xs">
+          <label for="typed-answer" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
+            Write your response
+          </label>
+          <textarea id="typed-answer" rows="6" placeholder="Structure your answer using Situation, Task, Action, and Result..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-dim/90 border border-outline-variant/70 text-on-surface placeholder:text-outline font-body text-body-md focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
+        </div>
+
+        <!-- Action Row: Skip & Submit -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant/40">
+          <button id="skip-btn" type="button" class="px-gutter-lg py-2.5 rounded-md bg-surface-container/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Skip</span>
+          </button>
+
+          <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-lg shadow-lg shadow-violet-accent/20 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Submit</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const voiceBtn = document.getElementById('mode-voice-btn');
+      const typeBtn = document.getElementById('mode-type-btn');
+      const voicePanel = document.getElementById('voice-panel');
+      const typePanel = document.getElementById('type-panel');
+
+      const idleBtn = document.getElementById('state-idle-btn');
+      const listeningBtn = document.getElementById('state-listening-btn');
+      const evaluatingBtn = document.getElementById('state-evaluating-btn');
+      const aiStateText = document.getElementById('ai-state-text');
+      const aiStateDot = document.getElementById('ai-state-dot');
+      const evaluatingPanel = document.getElementById('evaluating-panel');
+      const bigMicBtn = document.getElementById('big-mic-btn');
+      const micCaption = document.getElementById('mic-caption');
+      const submitBtn = document.getElementById('submit-btn');
+
+      let currentState = 'listening';
+
+      function setMode(mode) {
+        const isVoice = mode === 'voice';
+        if (isVoice) {
+          voicePanel.removeAttribute('hidden');
+          typePanel.setAttribute('hidden', '');
+          voiceBtn.setAttribute('aria-selected', 'true');
+          typeBtn.setAttribute('aria-selected', 'false');
+          voiceBtn.classList.add('bg-surface-container-high', 'text-on-surface');
+          voiceBtn.classList.remove('text-on-surface-variant');
+          typeBtn.classList.remove('bg-surface-container-high', 'text-on-surface');
+          typeBtn.classList.add('text-on-surface-variant');
+        } else {
+          typePanel.removeAttribute('hidden');
+          voicePanel.setAttribute('hidden', '');
+          typeBtn.setAttribute('aria-selected', 'true');
+          voiceBtn.setAttribute('aria-selected', 'false');
+          typeBtn.classList.add('bg-surface-container-high', 'text-on-surface');
+          typeBtn.classList.remove('text-on-surface-variant');
+          voiceBtn.classList.remove('bg-surface-container-high', 'text-on-surface');
+          voiceBtn.classList.add('text-on-surface-variant');
+        }
+      }
+
+      function setState(state) {
+        currentState = state;
+        const map = {
+          idle: idleBtn,
+          listening: listeningBtn,
+          evaluating: evaluatingBtn
+        };
+        [idleBtn, listeningBtn, evaluatingBtn].forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-surface-container-high', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+        });
+        if (map[state]) {
+          map[state].setAttribute('aria-pressed', 'true');
+          map[state].classList.add('bg-surface-container-high', 'text-on-surface');
+          map[state].classList.remove('text-on-surface-variant');
+        }
+
+        if (state === 'idle') {
+          aiStateText.textContent = 'Idle — Ready when you are';
+          aiStateDot.className = 'w-2 h-2 rounded-full bg-outline';
+          evaluatingPanel.setAttribute('hidden', '');
+          micCaption.textContent = 'Microphone paused • Tap mic to record';
+          bigMicBtn.setAttribute('aria-pressed', 'false');
+        } else if (state === 'listening') {
+          aiStateText.textContent = 'Listening — Recording your answer';
+          aiStateDot.className = 'w-2 h-2 rounded-full bg-secondary';
+          evaluatingPanel.setAttribute('hidden', '');
+          micCaption.textContent = 'Live audio input • Tap mic to pause';
+          bigMicBtn.setAttribute('aria-pressed', 'true');
+        } else if (state === 'evaluating') {
+          aiStateText.textContent = 'Evaluating — Scoring your response';
+          aiStateDot.className = 'w-2 h-2 rounded-full bg-primary';
+          evaluatingPanel.removeAttribute('hidden');
+          micCaption.textContent = 'Answer submitted for evaluation';
+          bigMicBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      voiceBtn.addEventListener('click', function () { setMode('voice'); });
+      typeBtn.addEventListener('click', function () { setMode('type'); });
+
+      idleBtn.addEventListener('click', function () { setState('idle'); });
+      listeningBtn.addEventListener('click', function () { setState('listening'); });
+      evaluatingBtn.addEventListener('click', function () { setState('evaluating'); });
+
+      bigMicBtn.addEventListener('click', function () {
+        setState(currentState === 'listening' ? 'idle' : 'listening');
+      });
+
+      submitBtn.addEventListener('click', function () {
+        setState('evaluating');
+      });
+    })();
+  </script>
+
+
+</body></html>

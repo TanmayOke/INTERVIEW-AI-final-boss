@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results Report (Mobile) — PrepPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-ground': '#0B1020',
+        'violet-accent': '#7C3AED',
+        'cyan-accent': '#06B6D4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#00687A',
+        'on-secondary-container': '#D8F6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B1020',
+        'on-background': '#F1F5F9',
+        'surface': '#0B1020',
+        'surface-dim': '#080D1D',
+        'surface-bright': '#252B42',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#11172B',
+        'surface-container': '#161D35',
+        'surface-container-high': '#1E2642',
+        'surface-container-highest': '#283254',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#283254',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#94A3B8',
+        'outline-variant': '#334155',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B1020',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40 px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="../dashboard-mobile/DashboardMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Dashboard</span>
+      </a>
+      <span class="shrink-0 px-2.5 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Strong Readiness</span>
+      </span>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-gutter-md pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">
+          Results Report
+        </h1>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+          SWE • Mixed Round • Dec 25 • 24 min
+        </p>
+      </div>
+
+      <!-- Thumb-Friendly Action Row: Retake & Download PDF -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../interview-setup/InterviewSetup.html" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-lg bg-surface-container/70 border border-outline-variant/60 text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-md">Retake</span>
+        </a>
+        <button id="m-pdf-btn" type="button" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-lg bg-gradient-to-r from-primary to-secondary text-surface-dim font-label text-label-md shadow-lg shadow-violet-accent/20">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Download PDF</span>
+        </button>
+      </div>
+
+      <div id="m-pdf-banner" hidden role="status" class="p-3 rounded-md bg-secondary/10 border border-secondary/40 font-body text-body-sm text-on-surface">
+        PDF summary queued — use the workspace Export menu to save your report.
+      </div>
+
+      <!-- Circular Score + Rubric Bars -->
+      <article class="p-gutter-lg rounded-xl bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 flex flex-col items-center gap-gutter-lg">
+        <div class="relative w-36 h-36 flex items-center justify-center">
+          <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Overall score 88 out of 100">
+            <defs>
+              <linearGradient id="mRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D2BBFF"></stop>
+                <stop offset="100%" stop-color="#4CD7F6"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="66" fill="none" stroke="#1E2642" stroke-width="12"></circle>
+            <circle cx="80" cy="80" r="66" fill="none" stroke="url(#mRingGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="49.76"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">88</span>
+            <span class="font-label text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">out of 100</span>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Relevance</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">92%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-dim overflow-hidden">
+              <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Technical accuracy</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">86%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-dim overflow-hidden">
+              <div class="h-full w-5/6 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Clarity</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">90%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-dim overflow-hidden">
+              <div class="h-full w-10/12 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Depth</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">82%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-dim overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Strengths & Areas to Improve -->
+      <article class="p-gutter-md rounded-xl bg-surface-container/60 border border-outline-variant/50 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Strengths</h2>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Clear STAR framing in under 30s and concrete latency metrics (1.8s p95 down to 210ms).
+        </p>
+      </article>
+
+      <article class="p-gutter-md rounded-xl bg-surface-container/60 border border-outline-variant/50 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">bolt</span>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Areas to improve</h2>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Mention cache invalidation trade-offs earlier and isolate your personal impact on group projects.
+        </p>
+      </article>
+
+      <!-- Expandable Question Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Question breakdown</h2>
+
+        <article class="rounded-xl bg-surface-container/60 border border-outline-variant/50 overflow-hidden">
+          <button type="button" aria-expanded="true" aria-controls="mq-1" class="mq-toggle w-full p-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-sm text-left">
+            <span class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Q1: Slow query bottleneck</span>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">92</span>
+            </span>
+          </button>
+          <div id="mq-1" class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant/40 flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <strong class="text-on-surface">Your answer:</strong> Profiled ORM N+1 queries and added batched Redis caching.
+            </p>
+            <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
+              <strong class="text-on-surface">Better sample:</strong> Include TTL + event-driven invalidation on role updates.
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-xl bg-surface-container/60 border border-outline-variant/50 overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="mq-2" class="mq-toggle w-full p-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-sm text-left">
+            <span class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Q2: Public API rate limiting</span>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-secondary/15 border border-secondary/40 text-secondary font-label text-label-sm tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">85</span>
+            </span>
+          </button>
+          <div id="mq-2" hidden class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant/40 flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <strong class="text-on-surface">Your answer:</strong> Token bucket limiter at the API gateway backed by Redis.
+            </p>
+            <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
+              <strong class="text-on-surface">Better sample:</strong> Enforce atomic Redis Lua scripts and Retry-After headers.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-50 bg-navy-ground/95 backdrop-blur-xl border-t border-outline-variant/50 px-2 py-1.5">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../dashboard-mobile/DashboardMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../interview-session-mobile/InterviewSessionMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Interview</span>
+        </a>
+        <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Results</span>
+        </a>
+        <a href="../login/Login.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.mq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (panel) {
+            if (open) panel.setAttribute('hidden', '');
+            else panel.removeAttribute('hidden');
+          }
+        });
+      });
+      document.getElementById('m-pdf-btn').addEventListener('click', function () {
+        document.getElementById('m-pdf-banner').removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
