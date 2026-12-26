@@ -6,7 +6,11 @@ import { requireAuth } from '../middleware/auth.js';
 import { interviewCreateLimiter } from '../middleware/rateLimit.js';
 import { extractPdfText } from '../services/pdf.js';
 import { sanitizeCandidateText } from '../services/sanitize.js';
-import { AiServiceError, generateInterviewQuestions } from '../services/openrouter.js';
+import {
+  AiServiceError,
+  evaluateInterviewAnswers,
+  generateInterviewQuestions,
+} from '../services/openrouter.js';
 
 const router = express.Router();
 
@@ -224,6 +228,108 @@ router.patch('/:id/answers/:index', async (req, res) => {
   } catch (err) {
     console.error('Save answer error:', err);
     return res.status(500).json({ error: 'Failed to save answer.' });
+  }
+});
+
+router.post('/:id/finish', async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ error: 'Interview not found.' });
+    }
+
+    const interview = await Interview.findOne({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
+
+    if (!interview) {
+      return res.status(404).json({ error: 'Interview not found.' });
+    }
+
+    if (interview.status === 'completed') {
+      return res.json({ interview: serializeInterview(interview) });
+    }
+
+    const sanitizedQuestions = interview.questions.map((q) => ({
+      text: q.text,
+      skill: q.skill,
+      skipped: Boolean(q.skipped || !q.answer || !q.answer.trim()),
+      answer: sanitizeCandidateText(q.answer || '', req.user.name, 2000),
+    }));
+
+    try {
+      const evalResult = await evaluateInterviewAnswers({
+        type: interview.type,
+        difficulty: interview.difficulty,
+        questions: sanitizedQuestions,
+      });
+
+      let sumScore = 0;
+      let sumRelevance = 0;
+      let sumAccuracy = 0;
+      let sumClarity = 0;
+      let sumDepth = 0;
+
+      interview.questions.forEach((q, idx) => {
+        const aiItem = evalResult.answers[idx];
+        const isSkipped = Boolean(q.skipped || !q.answer || !q.answer.trim());
+
+        const relevance = isSkipped ? 0 : aiItem.relevance;
+        const accuracy = isSkipped ? 0 : aiItem.accuracy;
+        const clarity = isSkipped ? 0 : aiItem.clarity;
+        const depth = isSkipped ? 0 : aiItem.depth;
+        const score = relevance + accuracy + clarity + depth;
+
+        q.skipped = isSkipped;
+        q.relevance = relevance;
+        q.accuracy = accuracy;
+        q.clarity = clarity;
+        q.depth = depth;
+        q.score = score;
+        q.feedback = isSkipped
+          ? 'Question was skipped.'
+          : aiItem.feedback || 'Answer recorded.';
+        q.sampleAnswer = aiItem.sampleAnswer || '';
+
+        sumScore += score;
+        sumRelevance += relevance;
+        sumAccuracy += accuracy;
+        sumClarity += clarity;
+        sumDepth += depth;
+      });
+
+      const count = Math.max(1, interview.questions.length);
+      interview.totalScore = Math.round(sumScore / count);
+      interview.rubric = {
+        relevance: Math.round(sumRelevance / count),
+        accuracy: Math.round(sumAccuracy / count),
+        clarity: Math.round(sumClarity / count),
+        depth: Math.round(sumDepth / count),
+      };
+      interview.strengths = evalResult.strengths;
+      interview.improvements = evalResult.improvements;
+      interview.status = 'completed';
+
+      await interview.save();
+      return res.json({ interview: serializeInterview(interview) });
+    } catch (aiErr) {
+      interview.status = 'evaluation_failed';
+      await interview.save();
+
+      if (aiErr instanceof AiServiceError) {
+        return res.status(aiErr.status).json({
+          error: aiErr.message,
+          interview: serializeInterview(interview),
+        });
+      }
+      return res.status(502).json({
+        error: 'Evaluation failed. Your answers are saved.',
+        interview: serializeInterview(interview),
+      });
+    }
+  } catch (err) {
+    console.error('Finish interview error:', err);
+    return res.status(500).json({ error: 'Failed to evaluate interview.' });
   }
 });
 

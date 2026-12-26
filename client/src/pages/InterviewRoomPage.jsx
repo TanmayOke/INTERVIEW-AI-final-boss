@@ -271,7 +271,11 @@ export default function InterviewRoomPage() {
       navigate(`/results/${data.interview.id}`);
     } catch (err) {
       setEvaluating(false);
-      setActionError(err.message || 'Evaluation failed. Your answers are saved.');
+      navigate(`/results/${id}`, {
+        state: {
+          evalError: err.message || 'Evaluation failed. Your answers are saved.',
+        },
+      });
     }
   }
 
