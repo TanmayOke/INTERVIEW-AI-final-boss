@@ -184,4 +184,47 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+router.patch('/:id/answers/:index', async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ error: 'Interview not found.' });
+    }
+
+    const index = Number(req.params.index);
+    if (!Number.isInteger(index) || index < 0) {
+      return res.status(400).json({ error: 'Invalid question index.' });
+    }
+
+    const interview = await Interview.findOne({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
+
+    if (!interview) {
+      return res.status(404).json({ error: 'Interview not found.' });
+    }
+
+    if (index >= interview.questions.length) {
+      return res.status(400).json({ error: 'Question index out of range.' });
+    }
+
+    if (interview.status === 'completed') {
+      return res.status(400).json({ error: 'Completed interviews cannot be modified.' });
+    }
+
+    const skipped = Boolean(req.body?.skipped);
+    const rawAnswer = typeof req.body?.answer === 'string' ? req.body.answer : '';
+
+    interview.questions[index].skipped = skipped;
+    interview.questions[index].answer = skipped ? '' : rawAnswer.trim().slice(0, 8000);
+
+    await interview.save();
+
+    return res.json({ interview: serializeInterview(interview) });
+  } catch (err) {
+    console.error('Save answer error:', err);
+    return res.status(500).json({ error: 'Failed to save answer.' });
+  }
+});
+
 export default router;
