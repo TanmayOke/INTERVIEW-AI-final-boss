@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import dns from 'node:dns';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -13,6 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 dotenv.config();
 
 const app = express();
@@ -64,6 +66,15 @@ async function start() {
     console.warn('Warning: MONGODB_URI is not set in .env. Database routes will fail until configured.');
   } else {
     try {
+      if (mongoUri.startsWith('mongodb+srv://')) {
+        const currentDns = dns.getServers();
+        const onlyLoopback =
+          currentDns.length === 0 ||
+          currentDns.every((ip) => ip === '127.0.0.1' || ip === '::1');
+        if (onlyLoopback) {
+          dns.setServers(['8.8.8.8', '1.1.1.1']);
+        }
+      }
       await mongoose.connect(mongoUri);
       console.log('Connected to MongoDB');
     } catch (err) {
