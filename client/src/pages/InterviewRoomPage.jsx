@@ -418,7 +418,7 @@ export default function InterviewRoomPage() {
     : 'bg-outline';
 
   return (
-    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface">
+    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface overflow-x-hidden">
       {/* Distraction-Free Top Bar */}
       <header className="sticky top-0 z-40 bg-navy-ground/90 backdrop-blur-md border-b border-outline-variant/40">
         <div className="max-w-5xl mx-auto px-gutter-md sm:px-page-margin py-3 flex flex-col gap-gutter-xs">

@@ -130,7 +130,7 @@ export default function ResultsPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface">
+    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface overflow-x-hidden">
       <header className="sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40">
         <div className="max-w-5xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
           <Link
@@ -409,7 +409,7 @@ export default function ResultsPage() {
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => toggleQuestion(idx)}
-                    className="w-full p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change"
+                    className="w-full p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md text-left hover:bg-surface-container-high/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change"
                   >
                     <div className="flex flex-col gap-gutter-xs min-w-0">
                       <span className="font-label text-label-sm text-secondary tabular-nums">
@@ -420,7 +420,7 @@ export default function ResultsPage() {
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+                    <div className="flex items-center justify-between sm:justify-end gap-gutter-sm sm:gap-gutter-md shrink-0">
                       <span
                         className={`shrink-0 inline-flex items-center px-3 py-1 rounded-full border font-label text-label-sm tabular-nums ${getScoreBadgeClasses(
                           q.score ?? 0,

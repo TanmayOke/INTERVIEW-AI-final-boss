@@ -190,9 +190,9 @@ export default function SetupPage() {
     ')';
 
   return (
-    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface">
+    <div className="min-h-screen flex flex-col bg-navy-ground text-on-surface overflow-x-hidden">
       <header className="sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40">
-        <div className="max-w-4xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div className="max-w-4xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
           <Link
             to="/dashboard"
             className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md px-2 py-1"
@@ -207,7 +207,7 @@ export default function SetupPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-3xl mx-auto w-full px-page-margin py-gutter-xl md:py-section-sm flex flex-col gap-gutter-xl">
+      <main className="flex-1 max-w-3xl mx-auto w-full px-gutter-md sm:px-page-margin py-gutter-lg md:py-section-sm flex flex-col gap-gutter-xl">
         <div className="flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
@@ -219,11 +219,11 @@ export default function SetupPage() {
             </p>
           </div>
 
-          <nav aria-label="Setup steps" className="grid grid-cols-3 gap-gutter-sm">
+          <nav aria-label="Setup steps" className="grid grid-cols-3 gap-gutter-xs sm:gap-gutter-sm">
             {[
               { idx: 0, label: 'Context' },
               { idx: 1, label: 'Format' },
-              { idx: 2, label: 'Audio & Start' },
+              { idx: 2, label: 'Audio' },
             ].map((item) => {
               const active = step === item.idx;
               return (
@@ -238,14 +238,14 @@ export default function SetupPage() {
                     }
                     setStep(item.idx);
                   }}
-                  className={`flex items-center gap-gutter-sm p-gutter-md rounded-md border text-left transition-colors duration-state-change ${
+                  className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-gutter-sm p-2.5 sm:p-gutter-md rounded-md border text-center sm:text-left transition-colors duration-state-change ${
                     active
                       ? 'bg-surface-container-high border-secondary'
                       : 'bg-surface-container/50 border-outline-variant/50 hover:bg-surface-container'
                   }`}
                 >
                   <span
-                    className={`shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full font-label tabular-nums ${
+                    className={`shrink-0 inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full font-label tabular-nums ${
                       active
                         ? 'bg-gradient-to-br from-primary to-secondary text-surface-dim'
                         : 'bg-surface-container-highest text-on-surface-variant'
@@ -254,7 +254,7 @@ export default function SetupPage() {
                     <span className="font-label text-label-sm">{item.idx + 1}</span>
                   </span>
                   <span
-                    className={`font-label text-label-md truncate ${
+                    className={`font-label text-label-sm sm:text-label-md truncate max-w-full ${
                       active ? 'text-on-surface' : 'text-on-surface-variant'
                     }`}
                   >

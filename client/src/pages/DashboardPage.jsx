@@ -242,7 +242,7 @@ export default function DashboardPage() {
   const firstName = user?.name?.trim().split(/\s+/)[0] || 'there';
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-navy-ground text-on-surface">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-navy-ground text-on-surface overflow-x-hidden">
       {/* Mobile Top Header */}
       <header className="lg:hidden sticky top-0 z-40 bg-navy-ground/85 backdrop-blur-md border-b border-outline-variant/40 px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
         <BrandLogo to="/dashboard" size="sm" />
